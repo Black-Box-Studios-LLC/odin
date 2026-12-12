@@ -93,6 +93,27 @@ Failures print a plain-language explanation — never a raw traceback
 ## Files
 
 - `odin.py` — the tool (single file, stdlib only)
+- `eyes.py` — Odin's eyes (v0.2, added 2026-12-12): a video file in, one
+  timestamped transcript out. Frames grabbed at scene changes
+  (adaptive threshold, interval fallback, method reported) **and** on a
+  fixed caption interval (`--caption-interval`, default 2s; 0 disables)
+  — captions change inside a shot where no scene cut fires, and the
+  first Pantheon clip proved scene frames alone miss them (2 of 10
+  scene frames carried a caption; 26 of 29 caption frames did). Audio
+  transcribed by the local whisper helper. Merge doctrine: on-screen
+  text wins; a conflict is a containment failure (most of a screen
+  line's words absent from the overlapping audio), flagged, never
+  smoothed.
+  **For AI readers (the normal case):** every caption frame also gets
+  a cropped caption band (`frames/caption/band_*.jpg` — small, cheap
+  to read) and the run emits `captions.todo.json`. Read each band,
+  replace its null with the exact on-screen text (`""` if empty), save
+  as `captions.json`, then run `python3 eyes.py --merge-with
+  captions.json --out <dir>` for `final_transcript.md` with deduped
+  screen lines. The manifest's `reader` field repeats this contract,
+  so an output folder explains itself to any agent that opens it.
+  Tesseract, when installed, fills the bands itself.
+- `wayback.py` — closest Wayback snapshot's readable text for a URL
 - `TOOLS.md` — the Odin tools spec this build follows
 - `BUILD-REPORT.md` — what was tested, what passed, what didn't
 - `samples/` — outputs from the build's own test runs

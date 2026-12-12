@@ -114,6 +114,10 @@ Failures print a plain-language explanation — never a raw traceback
   so an output folder explains itself to any agent that opens it.
   Tesseract, when installed, fills the bands itself.
 - `wayback.py` — closest Wayback snapshot's readable text for a URL
+- `lang/` — the agent-language kit (v0.1): `codec.py` (freight
+  notation), `fipa.py` (FIPA-ACL lifecycle envelopes), `lojban.py`
+  (reference glossary) — with the Dec 11, 2026 bake-off verdict and
+  the converged stack recorded in `lang/README.md`
 - `TOOLS.md` — the Odin tools spec this build follows
 - `BUILD-REPORT.md` — what was tested, what passed, what didn't
 - `samples/` — outputs from the build's own test runs
